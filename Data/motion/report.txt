@@ -1,0 +1,28 @@
+RobotDemo Motion Data Validation Report
+======================================
+Status: PASS
+Source: Saved\Automation\MotionRecorder\motion_test.jsonl
+
+Summary
+-------
+Total Frames: 1
+Valid JSON Lines: 1
+Malformed Lines: 0
+Duration Seconds: 0.000000
+Average Speed: 0.000000
+Max Speed: 0.000000
+Timestamp Strictly Increasing: YES
+Speed Jump Threshold: 500.000
+Speed Jump Warnings: 0
+
+Movement State Distribution
+---------------------------
+Idle: 1
+
+Warnings
+--------
+(none)
+
+Errors
+------
+(none)

@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RobotDemo 中文使用指南</title>
+  <style>
+    :root {
+      --paper: #f7f3ea;
+      --paper-deep: #eee6d8;
+      --surface: #fffaf1;
+      --surface-2: #fbf6ed;
+      --ink: #191714;
+      --ink-soft: #3b352e;
+      --muted: #746b60;
+      --line: #ded4c4;
+      --line-soft: #ebe0d1;
+      --terracotta: #c45f3d;
+      --terracotta-soft: #eed4c6;
+      --olive: #657052;
+      --olive-soft: #dfe6d1;
+      --charcoal: #25221e;
+      --charcoal-2: #312d27;
+      --code: #f9efe2;
+      --shadow: 0 28px 80px rgba(50, 39, 27, 0.12);
+      --radius: 8px;
+      --max: 1180px;
+      color-scheme: light;
+      font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Microsoft YaHei",
+        "PingFang SC",
+        sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0) 360px),
+        radial-gradient(circle at 12% 5%, rgba(196, 95, 61, 0.12), transparent 25%),
+        repeating-linear-gradient(0deg, rgba(54, 45, 35, 0.018), rgba(54, 45, 35, 0.018) 1px, transparent 1px, transparent 36px),
+        var(--paper);
+      line-height: 1.72;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--terracotta);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196, 95, 61, 0.32);
+    }
+
+    a:hover {
+      border-bottom-color: var(--terracotta);
+    }
+
+    .shell {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 30px 22px 78px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 52px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .hero {
+      min-height: 62vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.16fr) minmax(320px, 0.84fr);
+      align-items: end;
+      gap: 42px;
+      padding: 62px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(44px, 7vw, 86px);
+      line-height: 0.96;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.62;
+    }
+
+    .hero-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, 0.84);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 16px;
+      font-size: 19px;
+      line-height: 1.28;
+    }
+
+    .meta {
+      display: grid;
+      gap: 0;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line-soft);
+      font-size: 14px;
+    }
+
+    .meta-row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .meta-k {
+      color: var(--muted);
+    }
+
+    .meta-v {
+      color: var(--ink-soft);
+      font-weight: 650;
+      word-break: break-word;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: rgba(255, 250, 241, 0.8);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge strong {
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 36px;
+      padding-top: 32px;
+      align-items: start;
+    }
+
+    nav {
+      position: sticky;
+      top: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, 0.86);
+      box-shadow: 0 18px 44px rgba(50, 39, 27, 0.07);
+      padding: 18px;
+    }
+
+    nav h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    nav a {
+      display: block;
+      padding: 7px 0;
+      border: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:first-child {
+      padding-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(27px, 4vw, 44px);
+      line-height: 1.06;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      font-size: 19px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    ul,
+    ol {
+      margin: 12px 0 0;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .card,
+    .step,
+    .callout,
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, 0.78);
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 17px;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 18px;
+      padding: 20px;
+      margin: 14px 0;
+    }
+
+    .step-index {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-weight: 800;
+    }
+
+    .step h3 {
+      margin-top: 0;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border-left: 4px solid var(--terracotta);
+    }
+
+    .callout.good {
+      border-left-color: var(--olive);
+      background: linear-gradient(90deg, rgba(223, 230, 209, 0.78), rgba(255, 250, 241, 0.78));
+    }
+
+    .callout strong {
+      color: var(--ink);
+    }
+
+    .quote {
+      margin: 20px 0;
+      padding: 6px 0 6px 18px;
+      border-left: 4px solid var(--ink);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.76;
+    }
+
+    code {
+      font-family: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92em;
+      color: #3d3127;
+      background: rgba(222, 212, 196, 0.5);
+      border: 1px solid rgba(222, 212, 196, 0.75);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+
+    pre {
+      position: relative;
+      margin: 14px 0 18px;
+      padding: 17px 18px;
+      overflow-x: auto;
+      border-radius: var(--radius);
+      background: var(--charcoal);
+      color: var(--code);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    pre code {
+      display: block;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      white-space: pre;
+    }
+
+    .copy {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      border: 1px solid rgba(249, 239, 226, 0.24);
+      border-radius: 6px;
+      background: rgba(249, 239, 226, 0.08);
+      color: rgba(249, 239, 226, 0.86);
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .copy:hover {
+      background: rgba(249, 239, 226, 0.16);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    th {
+      color: var(--ink);
+      background: rgba(238, 212, 198, 0.3);
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .checklist li::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--terracotta);
+      border-radius: 4px;
+      background: rgba(238, 212, 198, 0.48);
+      margin-top: 5px;
+    }
+
+    .dark {
+      margin: 32px 0;
+      padding: 30px;
+      border-radius: var(--radius);
+      background: var(--charcoal);
+      color: var(--code);
+      box-shadow: var(--shadow);
+    }
+
+    .dark h2,
+    .dark h3 {
+      color: var(--code);
+    }
+
+    .dark p,
+    .dark li {
+      color: #d9cdbd;
+    }
+
+    .dark code {
+      background: var(--charcoal-2);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #fff6e8;
+    }
+
+    .footer {
+      padding: 34px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .layout,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        position: static;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        padding: 20px 16px 54px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      nav,
+      .copy {
+        display: none;
+      }
+
+      .shell {
+        max-width: none;
+        padding: 0;
+      }
+
+      .hero,
+      .layout {
+        display: block;
+      }
+
+      section,
+      .card,
+      .step,
+      .callout,
+      .dark {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> RobotDemo Guide</div>
+      <div>UE 5.6 · PointCloud Motion Lab · 中文使用指南</div>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <p class="eyebrow">RobotDemo 中文使用指南</p>
+        <h1>把点云环境和角色轨迹串成一个可演示的数据闭环。</h1>
+        <p class="lead">
+          这份离线 HTML 指南用于当前 RobotDemo 项目：从编译、点云生成、UE Editor 演示、
+          轨迹录制、Ghost 回放到 Python 校验。
+        </p>
+        <div class="badge-row">
+          <span class="badge"><strong>项目</strong>RobotDemo</span>
+          <span class="badge"><strong>引擎</strong>UE 5.6.x</span>
+          <span class="badge"><strong>定位</strong>机器人仿真数据管线</span>
+          <span class="badge"><strong>输出</strong>JSONL / CSV / Report</span>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>项目快照</h2>
+        <div class="meta">
+          <div class="meta-row"><div class="meta-k">项目路径</div><div class="meta-v">..\UnrealGAS\RobotDemo</div></div>
+          <div class="meta-row"><div class="meta-k">项目文件</div><div class="meta-v">RobotDemo.uproject</div></div>
+          <div class="meta-row"><div class="meta-k">演示关卡</div><div class="meta-v">/Game/PointCloudMotionLab/Maps/L_PointCloudMotionLab</div></div>
+          <div class="meta-row"><div class="meta-k">点云文件</div><div class="meta-v">Data/pointcloud/simple_scene.ply</div></div>
+          <div class="meta-row"><div class="meta-k">默认导出</div><div class="meta-v">Saved/MotionData/</div></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="layout">
+      <nav aria-label="目录">
+        <h2>目录</h2>
+        <a href="#build">1. 编译与自动化验证</a>
+        <a href="#pointcloud">2. 点云生成与加载</a>
+        <a href="#pointcloud-color">点云颜色显示</a>
+        <a href="#pointcloud-debug-hud">点云 Debug HUD</a>
+        <a href="#pointcloud-distance-clip">Chunk 距离裁剪快捷键</a>
+        <a href="#pointcloud-collision">点云碰撞模式</a>
+        <a href="#production-pointcloud-design">生产级点云设计</a>
+        <a href="#editor">3. UE Editor 操作</a>
+        <a href="#record">4. 轨迹录制与导出</a>
+        <a href="#replay">5. Ghost 回放</a>
+        <a href="#validate">6. Python 校验</a>
+        <a href="#trouble">97. 常见问题</a>
+      </nav>
+
+      <main>
+        <section id="quick">
+          <div class="step">
+            <div class="step-index">01</div>
+            <div>
+              <h3>打开关卡</h3>
+              <p>打开 UE 5.6 项目，进入 <code>L_PointCloudMotionLab</code>，确认 Outliner 有点云 Actor、角色和 Replay Actor。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-index">02</div>
+            <div>
+              <h3>展示点云</h3>
+              <p>选择 <code>RD_PointCloudWorld</code>，展示 <code>simple_scene.ply</code> 路径，并说明点云代表空间环境数据。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-index">03</div>
+            <div>
+              <h3>PIE 移动角色</h3>
+              <p>按 Play，用 <code>WASD</code>、鼠标和 <code>Space</code> 控制 <code>ASimpleMotionCharacter</code>。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-index">04</div>
+            <div>
+              <h3>录制并导出</h3>
+              <p>用 <code>UMotionRecorderComponent</code> 录制一段轨迹，导出 JSONL 和 CSV。</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-index">05</div>
+            <div>
+              <h3>回放与校验</h3>
+              <p>用 <code>ATrajectoryReplayActor</code> 回放 Ghost，再运行 Python 校验报告。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="prepare">
+          <div class="grid-3">
+            <article class="card">
+              <h3>确认环境</h3>
+              <p>使用 UE 5.6.x，不要切到 UE 5.7。项目路径固定为 <code>..\UnrealGAS\RobotDemo</code>。</p>
+            </article>
+            <article class="card">
+              <h3>保留证据</h3>
+              <p>准备一张视口截图、一组 JSONL/CSV、一份 <code>Data/motion/report.txt</code>。</p>
+            </article>
+            <article class="card">
+              <h3>避免冒险</h3>
+              <p>不要重新配置 MCP 或迁移项目，优先打开已保存关卡演示主线。</p>
+            </article>
+          </div>
+
+          <pre><button class="copy" type="button">复制</button><code>cd ..\UnrealGAS\RobotDemo
+git status</code></pre>
+
+          <div class="callout good">
+            <strong>建议状态：</strong>分支为 <code>demo/weekend-mvp</code>，工作区干净。若有未提交改动，先确认是不是手测生成的临时文件。
+          </div>
+        </section>
+
+        <section id="build">
+          <h2>1. 编译与自动化验证</h2>
+          <p>至少跑一次 Editor 编译和自动化测试。需要展示 packaged build 能力时，再跑 BuildCookRun。</p>
+
+          <h3>UE Editor 编译</h3>
+          <pre><button class="copy" type="button">复制</button><code>& "D:\UE\UE_5.6\Engine\Build\BatchFiles\Build.bat" RobotDemoEditor Win64 Development -Project="..\UnrealGAS\RobotDemo\RobotDemo.uproject" -WaitMutex -NoLiveCoding</code></pre>
+
+          <h3>UE 自动化测试</h3>
+          <pre><button class="copy" type="button">复制</button><code>& "D:\UE\UE_5.6\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "..\UnrealGAS\RobotDemo\RobotDemo.uproject" -Unattended -NullRHI -NoSplash -NoSound -NoLiveCoding -ExecCmds="Automation RunTests RobotDemo" -TestExit="Automation Test Queue Empty" -ReportOutputPath="..\UnrealGAS\RobotDemo\Saved\AutomationReports\ManualCheck_All"</code></pre>
+
+          <h3>Python 检查</h3>
+          <pre><button class="copy" type="button">复制</button><code>python -m py_compile Scripts\generate_simple_ply.py Scripts\validate_ply.py Scripts\validate_motion_data.py Scripts\create_pointcloud_motion_lab_map.py Scripts\test_round1.py Scripts\test_round6.py
+python Scripts\test_round1.py
+python Scripts\test_round6.py</code></pre>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>验证项</th>
+                  <th>通过标准</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Editor build</td>
+                  <td><code>Result: Succeeded</code></td>
+                  <td>确认 C++ 和插件能在 UE 5.6 Editor 下加载。</td>
+                </tr>
+                <tr>
+                  <td>Automation</td>
+                  <td>5 tests, 0 failed</td>
+                  <td>Replay 测试有 1 个 malformed JSONL warning 属于预期。</td>
+                </tr>
+                <tr>
+                  <td>Packaged smoke</td>
+                  <td>可选但推荐</td>
+                  <td>证明 Demo 不是只在 PIE 中成立。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="pointcloud">
+          <h2>2. 点云生成与加载</h2>
+          <p>点云代表空间环境数据。MVP 使用 Python 生成 ASCII PLY，再由 UE 侧 Actor 读取、分块、显示并生成粗碰撞代理。</p>
+
+          <pre><button class="copy" type="button">复制</button><code>python Scripts\generate_simple_ply.py
+python Scripts\validate_ply.py Data\pointcloud\simple_scene.ply</code></pre>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>输入格式</h3>
+              <p>ASCII PLY，字段为 <code>x y z r g b</code>。</p>
+            </article>
+            <article class="card">
+              <h3>场景结构</h3>
+              <p>地面点、两面墙、三个盒状障碍物。</p>
+            </article>
+            <article class="card">
+              <h3>UE 展示</h3>
+              <p>HISM 小 Cube 原型渲染，每个 Chunk 有一个粗碰撞盒。</p>
+            </article>
+          </div>
+
+          <div class="callout">
+            <strong>项目概述：</strong>PLY 和 HISM 是MVP 选择。生产级升级方向是 LAS/LAZ、Octree/BVH、SceneProxy、GPU Buffer、Streaming 和显存预算。
+          </div>
+        </section>
+
+        <section id="pointcloud-color">
+          <h2>点云颜色显示</h2>
+          <p>
+            <code>simple_scene.ply</code> 的每个点包含 <code>x y z r g b</code>。
+            UE 加载后会把 <code>r g b</code> 转成 HISM 的 3 个 per-instance custom data float，
+            再由 <code>M_PointCloudInstanceColor</code> 材质读取并显示为点云颜色。
+          </p>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>功能解释</h3>
+              <ul>
+                <li>点云颜色不是后期贴图，而是随 PLY 点数据一起进入 UE 管线。</li>
+                <li>当前 MVP 通过 HISM custom data 验证“点属性进入渲染”的数据链路。</li>
+                <li>这能映射到真实点云里的强度、分类、语义标签或扫描颜色。</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>边界说明</h3>
+              <ul>
+                <li>这仍是Demo 的 HISM 原型，不是亿级点云生产渲染器。</li>
+                <li>生产级应升级到 SceneProxy / GPU Buffer / LOD / Streaming。</li>
+                <li>材质资产位于 <code>/Game/PointCloudMotionLab/Materials/M_PointCloudInstanceColor</code>。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="pointcloud-debug-hud">
+          <h2>点云 Debug HUD</h2>
+          <p>
+            PIE 后左上角会显示 <code>RobotDemo PointCloud Debug HUD</code>，用于解释点云数据规模和原型性能指标。
+            它会显示 FPS、点数、Chunk 数、可见 Chunk 数、Chunk 裁剪状态、HISM 组件数、碰撞代理数、GridSize、PointSize、加载耗时、文件大小和估算点 payload 内存。
+          </p>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>功能解释</h3>
+              <ul>
+                <li>点云不是静态截图，UE 运行时能看到加载规模和 Chunk 统计。</li>
+                <li>HISM 组件数约等于当前 MVP 的 Chunk 渲染代理数量。</li>
+                <li>Collision Proxies 说明当前碰撞是 Chunk 级粗代理，不是点级精确碰撞。</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>边界说明</h3>
+              <ul>
+                <li>该面板不是生产级性能分析器。</li>
+                <li>估算内存只代表点 payload，不包含 HISM 实例 buffer、组件开销或 GPU 显存。</li>
+                <li>生产级性能分析仍应使用 Unreal Insights、<code>stat unit</code>、<code>stat gpu</code>、RenderDoc 或 GPU Visualizer。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="pointcloud-distance-clip">
+          <h2>Chunk 距离裁剪快捷键</h2>
+          <p>
+            PIE 中按 <code>C</code> 可以循环 <code>Off -> Near -> Mid -> Far</code>，用角色相机位置作为中心切换可见 Chunk。
+            Debug HUD 会显示 <code>Clip: Off</code> 或 <code>Clip: 600 cm / 1200 cm / 2400 cm</code>，
+            同时通过 <code>Chunks: visible / total</code> 展示裁剪效果。
+            如果按键没有反应，先点击一次 PIE 游戏视口，让键盘焦点进入角色输入。
+          </p>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>操作说明</h3>
+              <ul>
+                <li>按一次 <code>C</code>：Near，显示相机附近约 600 cm 的 Chunk。</li>
+                <li>按两次 <code>C</code>：Mid，扩大到约 1200 cm。</li>
+                <li>按三次 <code>C</code>：Far，扩大到约 2400 cm。</li>
+                <li>按四次 <code>C</code>：Off，恢复全部 Chunk 可见。</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>功能解释</h3>
+              <ul>
+                <li>这是演示用距离裁剪，不是生产级 streaming。</li>
+                <li>它用于说明点云已经被分块，运行时可以按观察者位置切换可见范围。</li>
+                <li>生产级会继续接 Octree / BVH、视锥剔除、LOD、异步加载和显存预算。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="pointcloud-collision">
+          <h2>点云碰撞模式</h2>
+          <p>
+            <code>APointCloudWorldActor</code> 的红色大框是 Chunk 级粗碰撞代理，不是每个点的小碰撞。
+            这正是 MVP 的取舍：先把点云加载、分块、渲染和碰撞代理链路跑通，再把生产级碰撞留给 voxel、heightfield 或简化 mesh。
+          </p>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Disabled</h3>
+              <p>默认演示模式。点云正常显示，但碰撞代理不阻挡角色，适合录制轨迹和移动演示。</p>
+            </article>
+            <article class="card">
+              <h3>QueryOnly</h3>
+              <p>用于射线查询或调试，不产生物理阻挡。适合解释“环境代理可以被查询”。</p>
+            </article>
+            <article class="card">
+              <h3>BlockAll</h3>
+              <p>用于讲解 Chunk 粗碰撞代理，会阻挡角色。只在展示碰撞概念时临时打开。</p>
+            </article>
+          </div>
+
+          <div class="callout good">
+            <strong>个人建议：</strong>如果看到红色碰撞框很大，这是正常的 Chunk 级代理可视化。先保持 <code>Disabled</code>，避免角色被大 Box 挡住；讲到生产级扩展时再说明会替换为 voxel、heightfield 或简化 mesh 碰撞。
+          </div>
+        </section>
+
+        <section id="production-pointcloud-design">
+          <h2>生产级点云设计</h2>
+          <p>
+            当前 Demo 使用 PLY、HISM、Chunk 和 Debug HUD 打通MVP验证。
+          </p>
+          <div class="grid-2">
+            <article class="card">
+              <h3>文档覆盖</h3>
+              <ul>
+                <li>LAS / LAZ 接入与 PDAL / LASlib 选择。</li>
+                <li>Octree / BVH / Tile Streaming。</li>
+                <li><code>UPrimitiveComponent + FPrimitiveSceneProxy</code> 职责边界。</li>
+                <li>GPU Buffer、LOD、Frustum Culling 和显存预算。</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>项目细节</h3>
+              <ul>
+                <li>1.当前 Demo 是数据闭环 MVP，不是生产级点云引擎。</li>
+                <li>2.生产级会把格式解析、空间索引、渲染提交、碰撞代理拆成独立层。</li>
+                <li>3.把点云系统映射到机器人数字孪生、仿真、回放和调试平台。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="editor">
+          <h2>3. UE Editor 操作</h2>
+          <p>双击 <code>RobotDemo.uproject</code>，或用 UE 5.6 打开项目。进入后打开演示关卡。</p>
+
+          <pre><button class="copy" type="button">复制</button><code>..\UnrealGAS\RobotDemo\RobotDemo.uproject</code></pre>
+
+          <ul class="checklist">
+            <li>确认没有模块缺失弹窗。</li>
+            <li>确认没有插件缺失弹窗。</li>
+            <li>确认关卡为 <code>L_PointCloudMotionLab</code>。</li>
+            <li>确认 Outliner 包含 <code>RD_PointCloudWorld</code>、<code>RD_SimpleMotionCharacter</code>、<code>RD_TrajectoryReplayActor</code>。</li>
+            <li>PIE 后可用 <code>WASD</code>、鼠标和 <code>Space</code> 控制角色。</li>
+          </ul>
+
+          <h3>需要重建关卡时</h3>
+          <pre><button class="copy" type="button">复制</button><code>& "D:\UE\UE_5.6\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "..\UnrealGAS\RobotDemo\RobotDemo.uproject" -Unattended -NullRHI -NoSplash -NoSound -NoLiveCoding -ExecutePythonScript="..\UnrealGAS\RobotDemo\Scripts\create_pointcloud_motion_lab_map.py"</code></pre>
+        </section>
+
+        <section id="record">
+          <h2>4. 轨迹录制与导出</h2>
+          <p><code>ASimpleMotionCharacter</code> 默认挂载 <code>UMotionRecorderComponent</code>。录制时采样 timestamp、位置、旋转、速度、状态和脚底接触。</p>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>组件函数</h3>
+              <ul>
+                <li><code>StartRecord()</code></li>
+                <li><code>StopRecord()</code></li>
+                <li><code>ClearRecord()</code></li>
+                <li><code>CaptureSample()</code></li>
+                <li><code>ExportJsonl(FilePath)</code></li>
+                <li><code>ExportCsv(FilePath)</code></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>建议导出文件</h3>
+              <ul>
+                <li><code>Saved/MotionData/interview_take.jsonl</code></li>
+                <li><code>Saved/MotionData/interview_take.csv</code></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout good">
+            <strong>录制操作说明：</strong>开始录制，移动 5 到 10 秒，跳跃一次，停止录制，导出 JSONL 和 CSV。
+          </div>
+        </section>
+
+        <section id="replay">
+          <h2>5. Ghost 回放</h2>
+          <p>回放 Actor 读取 JSONL，按 timestamp 插值位置和旋转，并移动 Ghost 球体。轨迹同时由 spline / debug line 辅助展示。</p>
+
+          <pre><button class="copy" type="button">复制</button><code>LoadJsonlTrajectory("Saved/MotionData/interview_take.jsonl")
+Replay()
+StopReplay()
+ClearReplay()</code></pre>
+
+          <ul>
+            <li>加载成功后应输出帧数和总时长。</li>
+            <li>坏 JSONL 行会被跳过并 warning，不应崩溃。</li>
+            <li>回放时间应基本匹配原始 timestamp。</li>
+          </ul>
+        </section>
+
+        <section id="validate">
+          <h2>6. Python 校验</h2>
+          <p>Python 校验用于展示机器人训练数据质量意识。它检查 timestamp、速度突变、状态分布和 JSONL 完整性。</p>
+
+          <pre><button class="copy" type="button">复制</button><code>python Scripts\validate_motion_data.py Saved\MotionData\interview_take.jsonl --report Data\motion\report.txt</code></pre>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>报告字段</th>
+                  <th>意义</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Total Frames</td><td>有效轨迹帧数。</td></tr>
+                <tr><td>Timestamp Strictly Increasing</td><td>timestamp 是否严格递增。</td></tr>
+                <tr><td>Speed Jump Warnings</td><td>相邻帧速度突变数量。</td></tr>
+                <tr><td>Movement State Distribution</td><td>Idle / Walk / Run / Jump / Falling 分布。</td></tr>
+                <tr><td>Malformed Lines</td><td>坏 JSONL 行数量。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="trouble">
+          <h2>7. 常见问题</h2>
+          <div class="grid-2">
+            <article class="card">
+              <h3>UE 打不开项目</h3>
+              <p>确认使用 UE 5.6，先跑 Editor build，不要自动迁移到 UE 5.7。</p>
+            </article>
+            <article class="card">
+              <h3>点云没有显示</h3>
+              <p>检查 PLY 是否存在，Actor 路径是否正确，Output Log 是否有 <code>LogRobotPointCloud</code> 错误。</p>
+            </article>
+            <article class="card">
+              <h3>角色不能移动</h3>
+              <p>检查 GameMode、DefaultPawn、输入映射和 PIE possess 状态。</p>
+            </article>
+            <article class="card">
+              <h3>Replay 找不到文件</h3>
+              <p>优先使用绝对路径或确认 JSONL 是否在 <code>Saved/MotionData/</code>。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="interview" class="dark">
+          <h2>8. 项目总结</h2>
+          <p>总结：</p>
+          <div class="quote">
+            这个 Demo 不是生产级点云引擎，而是一个机器人仿真数据管线原型。点云代表空间环境数据，角色轨迹代表运动行为数据。UE 负责实时仿真、回放、调试和展示，Python 负责确定性数据生成和质量校验。MVP 用 PLY 和 HISM 快速打通闭环，生产级可以升级为 LAS/LAZ、Octree、SceneProxy、GPU Buffer、Blender 批处理和 ROS2 / WebSocket 接入。
+          </div>
+        </section>
+
+        <section>
+          <h2>最后检查清单</h2>
+          <ul class="checklist">
+            <li>UE 5.6 能打开项目。</li>
+            <li><code>L_PointCloudMotionLab</code> 能打开。</li>
+            <li>点云能显示。</li>
+            <li>PIE 能移动和跳跃。</li>
+            <li>能导出 JSONL / CSV。</li>
+            <li>Ghost 能回放。</li>
+            <li><code>validate_motion_data.py</code> <p>能生成报告</p>  </li>
+          </ul>
+        </section>
+
+        <footer class="footer">
+          <p>
+            Visual note: 本指南采用暖色纸面、克制排版、细线分区和低饱和陶土色强调，参考 Anthropic / Claude 当前官方页面的文档化气质。未使用 Anthropic Logo 或品牌素材。
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".copy");
+    buttons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const code = button.nextElementSibling ? button.nextElementSibling.innerText : "";
+        try {
+          await navigator.clipboard.writeText(code);
+          const previous = button.textContent;
+          button.textContent = "已复制";
+          window.setTimeout(() => {
+            button.textContent = previous;
+          }, 1200);
+        } catch (error) {
+          button.textContent = "手动复制";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
